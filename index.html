@@ -146,15 +146,14 @@
       display: grid;
       grid-template-columns: 0.7fr 1.7fr;
       gap: clamp(1.5rem, 3vw, 3rem);
-      align-items: start;
+      align-items: center;
       max-width: 1000px;
       margin: 0 auto;
       width: 100%;
     }
 
     .about-image-wrap {
-      position: sticky;
-      top: 10vh;
+      position: relative;
     }
 
     .about-image-frame {
@@ -227,7 +226,6 @@
       color: var(--text-mid);
       line-height: 1.7;
       margin-bottom: 0.75rem;
-      max-width: 62ch;
     }
 
     .about-contact {
@@ -793,13 +791,9 @@
         <p class="section-eyebrow">About Me</p>
         <h2>A mind given to questions.</h2>
 
-        <p>I am an undergraduate at the University of Toronto studying Philosophy, Writing, and Rhetoric — three disciplines that I have come to understand as fundamentally the same pursuit: the careful, patient effort to say something true.</p>
+        <p>I am an undergraduate at the University of Toronto studying Philosophy, Writing, and Rhetoric — three disciplines I have come to understand as the same pursuit: the careful, patient effort to say something true.</p>
 
-        <p>My philosophical work is preoccupied with the nature of meaning, the ethics of language, and what it means to argue in good faith. I am drawn to thinkers who write beautifully as well as rigorously — who understand that clarity of expression and clarity of thought are inseparable.</p>
-
-        <p>My essays and criticism move between the analytic and the literary. I am interested in how ideas travel between disciplines, how metaphors shape argument, and how the form of a piece of writing encodes its commitments as much as its content does.</p>
-
-        <p>Outside the seminar room, I write fiction and poetry — work that tries to hold open the questions that philosophy must, for its own reasons, eventually close.</p>
+        <p>My work moves between the analytic and the literary — preoccupied with the ethics of language, how form encodes commitment, and what it means to argue in good faith. Outside the seminar room, I write fiction and poetry.</p>
 
         <div class="about-contact">
           <a href="mailto:daniel.brunt@mail.utoronto.ca">daniel.brunt@mail.utoronto.ca</a>
@@ -1032,8 +1026,8 @@
     const SEPARATE_RATE = 0.032;
     const FLEE_STRENGTH = 0.055;
     const RETURN_RATE   = 0.018;
-    const EDGE_MARGIN   = -80;
-    const EDGE_TURN     = 0.012;
+    const EDGE_MARGIN   = 60;    // positive: turn starts 60px BEFORE the edge
+    const EDGE_TURN     = 0.045; // much stronger — planes curve back decisively
     const SMOOTH        = 0.88;
 
     function applyWander(p) {
@@ -1063,17 +1057,19 @@
         sp.style.transition = 'color 0.35s ease, text-shadow 0.35s ease';
         sp.style.display = 'inline';
         el.appendChild(sp);
-        if (ch.trim()) letterSpans.push(sp);
-      });
-
-      el.addEventListener('mouseenter', () => {
-        if (burstCooldown > 0) return;
-        burstCooldown = BURST_COOLDOWN;
-        const rect = el.getBoundingClientRect();
-        const cx   = rect.left + rect.width  / 2;
-        const cy   = rect.top  + rect.height / 2;
-        const rgb  = getCurrentRGB();
-        for (let i = 0; i < LETTERS_PER_BURST; i++) spawnBurstPlane(cx, cy, rgb);
+        if (ch.trim()) {
+          letterSpans.push(sp);
+          // Burst from THIS letter when moused over
+          sp.addEventListener('mouseenter', () => {
+            if (burstCooldown > 0) return;
+            burstCooldown = BURST_COOLDOWN;
+            const rect = sp.getBoundingClientRect();
+            const cx   = rect.left + rect.width  / 2;
+            const cy   = rect.top  + rect.height / 2;
+            const rgb  = getCurrentRGB();
+            for (let i = 0; i < LETTERS_PER_BURST; i++) spawnBurstPlane(cx, cy, rgb);
+          });
+        }
       });
     }
 
