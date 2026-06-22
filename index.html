@@ -903,7 +903,7 @@
     const canvas = document.getElementById('plane-canvas');
     const ctx = canvas.getContext('2d');
 
-    const COUNT     = 100;
+    const COUNT     = 75;
     const MAX_SPEED = 1.1;    // 30% faster than 0.85
     const MIN_SPEED = 0.36;   // 30% faster than 0.28
 
@@ -990,6 +990,7 @@
         this.alpha       = lerp(0.88, 0.52, (this.radius - 8) / 37);
         this.fleeVx      = 0;
         this.fleeVy      = 0;
+        // pvx/pvy: previous base velocity for EMA smoothing (never contaminated by flee)
         this.pvx         = this.vx;
         this.pvy         = this.vy;
         this.wanderAngle = Math.random() * Math.PI * 2;
@@ -1175,10 +1176,10 @@
           p.fleeVx += (mdx / md) * s * 8;
           p.fleeVy += (mdy / md) * s * 8;
         }
+        // Flee decays back to zero — does NOT feed into dvx/dvy or pvx/pvy.
+        // This means the boid's *base* velocity is untouched by the cursor.
         p.fleeVx *= (1 - RETURN_RATE);
         p.fleeVy *= (1 - RETURN_RATE);
-        dvx += p.fleeVx * 0.35;
-        dvy += p.fleeVy * 0.35;
 
         applyWander(p);
 
@@ -1193,6 +1194,7 @@
         if (p.y < EDGE_MARGIN)      dvy += EDGE_TURN;
         if (p.y > H - EDGE_MARGIN)  dvy -= EDGE_TURN;
 
+        // Update base velocity with EMA — flee is NOT included here
         p.vx += dvx;
         p.vy += dvy;
         p.vx = p.vx * (1 - SMOOTH) + p.pvx * SMOOTH;
@@ -1203,9 +1205,29 @@
         if (spd > MAX_SPEED) { p.vx = p.vx / spd * MAX_SPEED; p.vy = p.vy / spd * MAX_SPEED; }
         if (spd < MIN_SPEED) { p.vx = p.vx / spd * MIN_SPEED; p.vy = p.vy / spd * MIN_SPEED; }
 
+        // Render position = base position + flee offset (flee doesn't move p.x/p.y)
+        const rx = p.x + p.fleeVx;
+        const ry = p.y + p.fleeVy;
+
         p.x += p.vx;
         p.y += p.vy;
-        drawPlane(p, planeFill);
+
+        // Draw at the flee-displaced render position with flee-adjusted heading
+        const renderHeading = Math.atan2(p.vy + p.fleeVy * 0.3, p.vx + p.fleeVx * 0.3);
+        ctx.save();
+        ctx.translate(rx, ry);
+        ctx.rotate(renderHeading);
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle   = planeFill;
+        const s = p.radius;
+        ctx.beginPath();
+        ctx.moveTo( s * 1.0,  0);
+        ctx.lineTo(-s * 0.6,  s * 0.65);
+        ctx.lineTo(-s * 0.2,  0);
+        ctx.lineTo(-s * 0.6, -s * 0.65);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
       }
 
       requestAnimationFrame(tick);
