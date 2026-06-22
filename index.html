@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daniel Brunt — Philosophy, Writing & Rhetoric</title>
+  <meta name="description" content="Daniel Brunt — Undergraduate of Philosophy, Writing, and Rhetoric at the University of Toronto." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── Reset & Base ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #F7F7F7;
+      --text:      #2D2D2D;
+      --text-mid:  #5A5A5A;
+      --text-soft: #8E8E8E;
+      --border:    #D8D8D8;
+      --plane-hue: 0; /* driven by JS */
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Spectral', Georgia, serif;
+      font-weight: 300;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    /* ─── Canvas Background ─────────────────────────────────────── */
+    #plane-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ─── Sections ──────────────────────────────────────────────── */
+    .section {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 40px;
+    }
+
+    /* ─── Hero ──────────────────────────────────────────────────── */
+    #hero {
+      text-align: center;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .hero-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(3.5rem, 10vw, 8rem);
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      line-height: 1.0;
+      color: var(--text);
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-role {
+      font-family: 'Spectral', Georgia, serif;
+      font-size: clamp(1rem, 2.2vw, 1.35rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--text-mid);
+      letter-spacing: 0.02em;
+      line-height: 1.6;
+    }
+
+    .hero-inst {
+      font-family: 'Spectral', Georgia, serif;
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      font-weight: 300;
+      color: var(--text-soft);
+      letter-spacing: 0.03em;
+      margin-top: 0.4rem;
+    }
+
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Spectral', Georgia, serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      opacity: 0.7;
+    }
+
+    /* ─── About ─────────────────────────────────────────────────── */
+    #about {
+      padding: 80px 5vw;
+    }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: clamp(3rem, 6vw, 7rem);
+      align-items: start;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .about-image-wrap {
+      position: sticky;
+      top: 10vh;
+    }
+
+    .about-image-frame {
+      aspect-ratio: 3/4;
+      border: 1px solid var(--border);
+      background: #E8E4DF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      max-width: 360px;
+    }
+
+    .about-image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(10%);
+    }
+
+    .about-image-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 0.75rem;
+      color: var(--text-soft);
+    }
+
+    .about-image-placeholder span {
+      font-family: 'Spectral', serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .about-text {
+      padding-top: 0.5rem;
+    }
+
+    .section-eyebrow {
+      font-family: 'Spectral', Georgia, serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 2.2rem;
+    }
+
+    .about-text h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+      margin-bottom: 2rem;
+    }
+
+    .about-text p {
+      font-family: 'Spectral', Georgia, serif;
+      font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+      font-weight: 300;
+      color: var(--text-mid);
+      line-height: 1.85;
+      margin-bottom: 1.4rem;
+      max-width: 62ch;
+    }
+
+    .about-roles {
+      margin: 2.4rem 0;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .about-roles h3 {
+      font-family: 'Spectral', Georgia, serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 1.2rem;
+    }
+
+    .about-roles ul {
+      list-style: none;
+    }
+
+    .about-roles li {
+      font-family: 'Spectral', Georgia, serif;
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--text-mid);
+      line-height: 1.7;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 1rem;
+      align-items: baseline;
+    }
+
+    .role-journal {
+      font-style: italic;
+    }
+
+    .role-position {
+      font-size: 0.82rem;
+      color: var(--text-soft);
+      margin-left: auto;
+      white-space: nowrap;
+    }
+
+    .about-contact {
+      margin-top: 2.4rem;
+    }
+
+    .about-contact a {
+      font-family: 'Spectral', Georgia, serif;
+      font-size: 0.88rem;
+      color: var(--text-mid);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .about-contact a:hover {
+      color: var(--text);
+      border-color: var(--text-mid);
+    }
+
+    /* ─── Section Headers ───────────────────────────────────────── */
+    .section-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-header h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 300;
+      letter-spacing: 0.03em;
+      line-height: 1.1;
+      margin-bottom: 0.8rem;
+    }
+
+    .section-header p {
+      font-family: 'Spectral', Georgia, serif;
+      font-size: 0.88rem;
+      color: var(--text-soft);
+      letter-spacing: 0.08em;
+      font-style: italic;
+    }
+
+    /* ─── Content Sections Shared ───────────────────────────────── */
+    .content-section {
+      padding: 80px 5vw;
+    }
+
+    .content-section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ─── Carousel ───────────────────────────────────────────────── */
+    .carousel-wrap {
+      position: relative;
+    }
+
+    .carousel-track-outer {
+      overflow: hidden;
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 2rem;
+      transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .carousel-track.cols-2 .card {
+      flex: 0 0 calc(50% - 1rem);
+    }
+
+    .carousel-track.cols-3 .card {
+      flex: 0 0 calc(33.333% - 1.35rem);
+    }
+
+    /* ─── Card ───────────────────────────────────────────────────── */
+    .card {
+      background: rgba(255,255,255,0.72);
+      border: 1px solid var(--border);
+      padding: 2.4rem 2.2rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      transition: border-color 0.25s;
+    }
+
+    .card:hover {
+      border-color: #b0b0b0;
+    }
+
+    .card-meta-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-date {
+      font-family: 'Spectral', Georgia, serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+
+    .card-tag {
+      font-family: 'Spectral', Georgia, serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.7rem;
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.3rem, 2vw, 1.7rem);
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      line-height: 1.25;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .card-subtitle {
+      font-family: 'Spectral', Georgia, serif;
+      font-size: 0.9rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--text-mid);
+      margin-bottom: 0.6rem;
+    }
+
+    .card-location {
+      font-family: 'Spectral', Georgia, serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      color: var(--text-soft);
+      margin-bottom: 1.4rem;
+    }
+
+    .card-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0 0 1.4rem;
+    }
+
+    .card-abstract {
+      font-family: 'Spectral', Georgia, serif;
+      font-size: 0.92rem;
+      font-weight: 300;
+      color: var(--text-mid);
+      line-height: 1.82;
+      flex: 1;
+      margin-bottom: 1.8rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 5;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-btn {
+      display: inline-block;
+      font-family: 'Spectral', Georgia, serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-mid);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 3px;
+      align-self: flex-start;
+      cursor: pointer;
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .card-btn:hover {
+      color: var(--text);
+      border-color: var(--text-mid);
+    }
+
+    /* ─── Carousel Controls ─────────────────────────────────────── */
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 2.8rem;
+    }
+
+    .carousel-btn {
+      background: none;
+      border: 1px solid var(--border);
+      width: 2.8rem;
+      height: 2.8rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-mid);
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .carousel-btn:hover {
+      border-color: var(--text-mid);
+      color: var(--text);
+    }
+
+    .carousel-btn:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    .carousel-btn svg {
+      width: 1rem;
+      height: 1rem;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .carousel-dots {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .carousel-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--border);
+      cursor: pointer;
+      transition: background 0.25s;
+      border: none;
+    }
+
+    .carousel-dot.active {
+      background: var(--text-mid);
+    }
+
+    /* ─── Footer ─────────────────────────────────────────────────── */
+    footer {
+      position: relative;
+      z-index: 1;
+      padding: 4rem 5vw;
+      transition: background-color 3s ease, color 3s ease;
+    }
+
+    footer.dark-footer {
+      /* JS-controlled via inline style matching plane color */
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      text-align: center;
+    }
+
+    .footer-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.3rem;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+    }
+
+    .footer-copy {
+      font-family: 'Spectral', Georgia, serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      opacity: 0.65;
+    }
+
+    /* ─── Section Transitions ───────────────────────────────────── */
+    .section-fade {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .section-fade.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ─── Full Work Page Overlay ────────────────────────────────── */
+    #work-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--bg);
+      overflow-y: auto;
+      display: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    #work-overlay.open {
+      display: block;
+    }
+
+    #work-overlay.visible {
+      opacity: 1;
+    }
+
+    .work-overlay-inner {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 5vh 40px 8vh;
+    }
+
+    .work-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: 'Spectral', Georgia, serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      margin-bottom: 3.5rem;
+      transition: color 0.2s;
+    }
+
+    .work-back:hover { color: var(--text); }
+
+    .work-back svg {
+      width: 0.9rem;
+      height: 0.9rem;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .work-tag {
+      font-family: 'Spectral', Georgia, serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 1.2rem;
+    }
+
+    .work-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      line-height: 1.15;
+      margin-bottom: 0.8rem;
+    }
+
+    .work-subtitle {
+      font-family: 'Spectral', Georgia, serif;
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--text-mid);
+      margin-bottom: 0.5rem;
+    }
+
+    .work-meta {
+      font-family: 'Spectral', Georgia, serif;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      letter-spacing: 0.08em;
+      margin-bottom: 2.8rem;
+    }
+
+    .work-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0 0 2.8rem;
+    }
+
+    .work-abstract {
+      font-family: 'Spectral', Georgia, serif;
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--text-mid);
+      line-height: 1.85;
+      margin-bottom: 2.8rem;
+      padding-left: 1.5rem;
+      border-left: 2px solid var(--border);
+    }
+
+    .work-body {
+      font-family: 'Spectral', Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: var(--text-mid);
+      line-height: 2.0;
+    }
+
+    .work-body p { margin-bottom: 1.4em; }
+    .work-body h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      margin: 2.5em 0 0.8em;
+      color: var(--text);
+    }
+
+    .work-loading {
+      text-align: center;
+      padding: 4rem 0;
+      font-family: 'Spectral', Georgia, serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      color: var(--text-soft);
+    }
+
+    /* ─── Loading State ──────────────────────────────────────────── */
+    .cms-loading {
+      text-align: center;
+      padding: 3rem;
+      font-family: 'Spectral', Georgia, serif;
+      font-size: 0.82rem;
+      color: var(--text-soft);
+      letter-spacing: 0.1em;
+      font-style: italic;
+    }
+
+    .cms-error {
+      text-align: center;
+      padding: 2rem;
+      font-family: 'Spectral', Georgia, serif;
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      font-style: italic;
+    }
+
+    /* ─── Responsive ─────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .about-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .about-image-wrap {
+        position: relative;
+        top: auto;
+        max-width: 260px;
+        margin: 0 auto;
+      }
+
+      .carousel-track.cols-2 .card,
+      .carousel-track.cols-3 .card {
+        flex: 0 0 calc(100% - 0px);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .section { padding: 60px 24px; }
+      .content-section { padding: 60px 24px; }
+      #about { padding: 60px 24px; }
+      .work-overlay-inner { padding: 4vh 24px 6vh; }
+    }
+
+    /* ─── Reduced Motion ────────────────────────────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      #plane-canvas { display: none; }
+      .section-fade {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Paper Plane Canvas -->
+  <canvas id="plane-canvas" aria-hidden="true"></canvas>
+
+  <!-- ─── Hero ─────────────────────────────────────────────────── -->
+  <section id="hero" class="section">
+    <h1 class="hero-name">Daniel Brunt</h1>
+    <p class="hero-role">Undergraduate of Philosophy, Writing, and Rhetoric</p>
+    <p class="hero-inst">at the University of Toronto</p>
+    <span class="hero-scroll-hint">Scroll</span>
+  </section>
+
+  <!-- ─── About ────────────────────────────────────────────────── -->
+  <section id="about" class="section section-fade">
+    <div class="about-inner">
+      <div class="about-image-wrap">
+        <div class="about-image-frame">
+          <div class="about-image-placeholder">
+            <!-- Replace this div with: <img src="headshot.jpg" alt="Daniel Brunt" /> -->
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.4"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            <span>Photograph</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-text">
+        <p class="section-eyebrow">About</p>
+        <h2>A mind given to questions.</h2>
+
+        <p>I am an undergraduate at the University of Toronto studying Philosophy, Writing, and Rhetoric — three disciplines that I have come to understand as fundamentally the same pursuit: the careful, patient effort to say something true.</p>
+
+        <p>My philosophical work is preoccupied with the nature of meaning, the ethics of language, and what it means to argue in good faith. I am drawn to thinkers who write beautifully as well as rigorously — who understand that clarity of expression and clarity of thought are inseparable.</p>
+
+        <p>My essays and criticism move between the analytic and the literary. I am interested in how ideas travel between disciplines, how metaphors shape argument, and how the form of a piece of writing encodes its commitments as much as its content does.</p>
+
+        <p>Outside the seminar room, I write fiction and poetry — work that tries to hold open the questions that philosophy must, for its own reasons, eventually close.</p>
+
+        <div class="about-roles">
+          <h3>Editorial Roles</h3>
+          <ul id="roles-list">
+            <li>
+              <span class="role-journal">The Ocelot</span>
+              <span class="role-position">Associate Editor</span>
+            </li>
+            <li>
+              <span class="role-journal">The Philosophical Review at UofT</span>
+              <span class="role-position">Associate Editor</span>
+            </li>
+            <li>
+              <span class="role-journal">The Trinity Review</span>
+              <span class="role-position">Associate Editor</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="about-contact">
+          <a href="mailto:daniel.brunt@mail.utoronto.ca">daniel.brunt@mail.utoronto.ca</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Philosophy Essays ─────────────────────────────────────── -->
+  <section id="philosophy" class="content-section section-fade">
+    <div class="content-section-inner">
+      <div class="section-header">
+        <p class="section-eyebrow">Selected Work</p>
+        <h2>Philosophy Essays</h2>
+        <p>Contributions to formal philosophical discourse</p>
+      </div>
+      <div class="carousel-wrap" data-carousel="philosophy-carousel">
+        <div class="carousel-track-outer">
+          <div class="carousel-track cols-2" id="philosophy-carousel"></div>
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-btn prev-btn" aria-label="Previous">
+            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="carousel-dots"></div>
+          <button class="carousel-btn next-btn" aria-label="Next">
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Essays ───────────────────────────────────────────────── -->
+  <section id="essays" class="content-section section-fade">
+    <div class="content-section-inner">
+      <div class="section-header">
+        <p class="section-eyebrow">Selected Work</p>
+        <h2>Essays</h2>
+        <p>Critical writing across literature, culture, and ideas</p>
+      </div>
+      <div class="carousel-wrap" data-carousel="essays-carousel">
+        <div class="carousel-track-outer">
+          <div class="carousel-track cols-3" id="essays-carousel"></div>
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-btn prev-btn" aria-label="Previous">
+            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="carousel-dots"></div>
+          <button class="carousel-btn next-btn" aria-label="Next">
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Creative Works ───────────────────────────────────────── -->
+  <section id="creative" class="content-section section-fade">
+    <div class="content-section-inner">
+      <div class="section-header">
+        <p class="section-eyebrow">Selected Work</p>
+        <h2>Creative Works</h2>
+        <p>Fiction, poetry, and other imaginative forms</p>
+      </div>
+      <div class="carousel-wrap" data-carousel="creative-carousel">
+        <div class="carousel-track-outer">
+          <div class="carousel-track cols-3" id="creative-carousel"></div>
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-btn prev-btn" aria-label="Previous">
+            <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="carousel-dots"></div>
+          <button class="carousel-btn next-btn" aria-label="Next">
+            <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Footer ───────────────────────────────────────────────── -->
+  <footer id="site-footer">
+    <div class="footer-inner">
+      <p class="footer-name">Daniel Brunt</p>
+      <p class="footer-copy">Philosophy, Writing & Rhetoric · University of Toronto</p>
+    </div>
+  </footer>
+
+  <!-- ─── Work Overlay ─────────────────────────────────────────── -->
+  <div id="work-overlay" role="dialog" aria-modal="true" aria-label="Full work">
+    <div class="work-overlay-inner">
+      <button class="work-back" onclick="closeWork()">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        Back
+      </button>
+      <div id="work-content"></div>
+    </div>
+  </div>
+
+  <!-- ─── Scripts ──────────────────────────────────────────────── -->
+  <script>
+  /* ═══════════════════════════════════════════════════════════════
+     PAPER PLANE BOIDS — Canvas, requestAnimationFrame
+  ═══════════════════════════════════════════════════════════════ */
+  (function() {
+    const canvas = document.getElementById('plane-canvas');
+    const ctx = canvas.getContext('2d');
+
+    const COUNT     = 50;
+    const MAX_SPEED = 1.4;
+    const MIN_SPEED = 0.5;
+
+    // Pastel colour cycle: red → orange → yellow → green → blue → indigo → violet
+    const PASTEL_HUES = [0, 30, 55, 140, 205, 260, 290];
+    let hueIndex      = 0;
+    let hueT          = 0;        // 0..1 progress between hue stops
+    const HUE_STEP    = 0.0006;   // extremely gradual
+
+    let mouse = { x: -9999, y: -9999 };
+    let W, H;
+
+    function resize() {
+      W = canvas.width  = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    window.addEventListener('mousemove', e => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    }, { passive: true });
+    window.addEventListener('touchmove', e => {
+      if (e.touches[0]) {
+        mouse.x = e.touches[0].clientX;
+        mouse.y = e.touches[0].clientY;
+      }
+    }, { passive: true });
+
+    function lerp(a, b, t) { return a + (b - a) * t; }
+
+    function hslToRgb(h, s, l) {
+      s /= 100; l /= 100;
+      const k = n => (n + h / 30) % 12;
+      const a = s * Math.min(l, 1 - l);
+      const f = n => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+      return [Math.round(f(0)*255), Math.round(f(8)*255), Math.round(f(4)*255)];
+    }
+
+    function getCurrentColor(alpha) {
+      const h1 = PASTEL_HUES[hueIndex];
+      const h2 = PASTEL_HUES[(hueIndex + 1) % PASTEL_HUES.length];
+      const h  = lerp(h1, h2, hueT);
+      const [r, g, b] = hslToRgb(h, 55, 75);
+      return `rgba(${r},${g},${b},${alpha})`;
+    }
+
+    // Boid
+    class Plane {
+      constructor() { this.reset(true); }
+
+      reset(init) {
+        this.x  = Math.random() * W;
+        this.y  = Math.random() * H;
+        const a = Math.random() * Math.PI * 2;
+        const s = lerp(MIN_SPEED, MAX_SPEED, Math.random());
+        this.vx = Math.cos(a) * s;
+        this.vy = Math.sin(a) * s;
+        this.scale = lerp(0.7, 1.3, Math.random());
+        this.fleeVx = 0;
+        this.fleeVy = 0;
+        this.isFleeing = false;
+      }
+    }
+
+    const planes = Array.from({ length: COUNT }, () => new Plane());
+
+    // Plane silhouette path — paper plane top-down shape
+    function drawPlane(p, color) {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      const angle = Math.atan2(p.vy, p.vx);
+      ctx.rotate(angle);
+      const s = p.scale * 11;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      // Streamlined paper-plane silhouette
+      ctx.moveTo( s * 1.0,  0);           // nose
+      ctx.lineTo(-s * 0.6,  s * 0.65);   // left wingtip
+      ctx.lineTo(-s * 0.2,  0);           // tail notch
+      ctx.lineTo(-s * 0.6, -s * 0.65);   // right wingtip
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    const VISUAL_RANGE   = 100;
+    const AVOID_RANGE    = 28;
+    const MOUSE_RANGE    = 90;
+    const FLEE_STRENGTH  = 0.06;
+    const RETURN_RATE    = 0.012;
+    const COHESION_RATE  = 0.0008;
+    const ALIGN_RATE     = 0.04;
+    const SEPARATE_RATE  = 0.04;
+    const EDGE_MARGIN    = 80;
+    const EDGE_TURN      = 0.06;
+
+    function tick() {
+      hueT += HUE_STEP;
+      if (hueT >= 1) {
+        hueT -= 1;
+        hueIndex = (hueIndex + 1) % PASTEL_HUES.length;
+      }
+
+      // Update footer colour
+      const fc = getCurrentColor(1);
+      const footer = document.getElementById('site-footer');
+      if (footer) footer.style.backgroundColor = getCurrentColor(0.18);
+
+      ctx.clearRect(0, 0, W, H);
+      const planeColor = getCurrentColor(0.72);
+
+      for (let i = 0; i < COUNT; i++) {
+        const p = planes[i];
+        let avgX = 0, avgY = 0, avgVx = 0, avgVy = 0;
+        let separateX = 0, separateY = 0;
+        let neighbors = 0;
+
+        // Boid rules
+        for (let j = 0; j < COUNT; j++) {
+          if (i === j) continue;
+          const q   = planes[j];
+          const dx  = q.x - p.x;
+          const dy  = q.y - p.y;
+          const d2  = dx * dx + dy * dy;
+
+          if (d2 < VISUAL_RANGE * VISUAL_RANGE) {
+            avgX += q.x; avgY += q.y;
+            avgVx += q.vx; avgVy += q.vy;
+            neighbors++;
+
+            if (d2 < AVOID_RANGE * AVOID_RANGE) {
+              separateX -= dx;
+              separateY -= dy;
+            }
+          }
+        }
+
+        if (neighbors > 0) {
+          // Cohesion
+          p.vx += ((avgX / neighbors) - p.x) * COHESION_RATE;
+          p.vy += ((avgY / neighbors) - p.y) * COHESION_RATE;
+          // Alignment
+          p.vx += ((avgVx / neighbors) - p.vx) * ALIGN_RATE;
+          p.vy += ((avgVy / neighbors) - p.vy) * ALIGN_RATE;
+          // Separation
+          p.vx += separateX * SEPARATE_RATE;
+          p.vy += separateY * SEPARATE_RATE;
+        }
+
+        // Mouse avoidance
+        const mdx = p.x - mouse.x;
+        const mdy = p.y - mouse.y;
+        const md2 = mdx * mdx + mdy * mdy;
+
+        if (md2 < MOUSE_RANGE * MOUSE_RANGE) {
+          const md = Math.sqrt(md2) || 1;
+          const strength = (1 - md / MOUSE_RANGE) * FLEE_STRENGTH;
+          p.fleeVx += (mdx / md) * strength * 8;
+          p.fleeVy += (mdy / md) * strength * 8;
+          p.isFleeing = true;
+        }
+
+        // Flee velocity decays back to 0
+        p.fleeVx *= (1 - RETURN_RATE);
+        p.fleeVy *= (1 - RETURN_RATE);
+        p.vx += p.fleeVx * 0.4;
+        p.vy += p.fleeVy * 0.4;
+
+        // Edge turning
+        if (p.x < EDGE_MARGIN)   p.vx += EDGE_TURN;
+        if (p.x > W - EDGE_MARGIN) p.vx -= EDGE_TURN;
+        if (p.y < EDGE_MARGIN)   p.vy += EDGE_TURN;
+        if (p.y > H - EDGE_MARGIN) p.vy -= EDGE_TURN;
+
+        // Speed clamp
+        const speed = Math.sqrt(p.vx * p.vx + p.vy * p.vy) || 1;
+        if (speed > MAX_SPEED) { p.vx = p.vx / speed * MAX_SPEED; p.vy = p.vy / speed * MAX_SPEED; }
+        if (speed < MIN_SPEED) { p.vx = p.vx / speed * MIN_SPEED; p.vy = p.vy / speed * MIN_SPEED; }
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+        drawPlane(p, planeColor);
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    // Respect reduced motion
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      requestAnimationFrame(tick);
+    }
+  })();
+
+
+  /* ═══════════════════════════════════════════════════════════════
+     CONTENT DATA — Sample pieces + Google Sheets loader
+  ═══════════════════════════════════════════════════════════════ */
+
+  // ─── Replace SHEET_CSV_URL with your published Google Sheet CSV URL
+  // Instructions: File → Share → Publish to web → CSV → Copy link
+  const SHEET_CSV_URL = '';
+
+  const SAMPLE_DATA = {
+    philosophy: [
+      {
+        id: 'p1',
+        title: 'On the Grammar of Moral Obligation',
+        subtitle: 'Ought, Must, and the Logic of Practical Reason',
+        date: 'March 2024',
+        location: 'The Philosophical Review at UofT',
+        abstract: 'This essay examines the semantic and logical distinctions between different deontic modals — "ought," "must," "should" — and argues that the ambiguity native to ordinary moral discourse is not a defect to be eliminated but a structural feature that reflects genuine complexity in the architecture of practical reason.',
+        body: `<p>The question of what we are morally required to do is, on its surface, a question about the world. We ask it in the way we might ask whether there is life on other planets: as though there is a fact of the matter, waiting to be discovered.</p>
+        <p>But the question is also, simultaneously, a question about language. When we say that someone <em>ought</em> to keep their promise, we invoke a form of words whose meaning is deeply contested — not merely between philosophers, but within the structure of ordinary speech itself.</p>
+        <p>This essay is an attempt to take that linguistic complexity seriously. I begin with a puzzle about the grammar of moral discourse and end with a proposal about the structure of practical reason.</p>
+        <h2>I. The Deontic Modals</h2>
+        <p>In English, moral discourse makes use of a range of modal auxiliaries: "ought," "must," "should," "have to," "need to." These do not mean the same thing, though they are often treated as interchangeable by philosophers who prefer formal notation to natural language. The differences between them are philosophically significant.</p>
+        <p>"Ought" implies a weaker form of normative pressure than "must." When I say that you ought to call your mother, I acknowledge that you might have reasons not to — competing obligations, fatigue, estrangement — while nonetheless asserting that the balance of reasons favours calling. When I say that you must call your mother, I suggest that the case is more or less settled, that the weight of obligation admits no reasonable counterargument.</p>`,
+        tag: null,
+        docUrl: ''
+      },
+      {
+        id: 'p2',
+        title: 'The Silence of Facts',
+        subtitle: 'Wittgenstein, Moore, and the Limits of Ethical Naturalism',
+        date: 'November 2023',
+        location: 'Undergraduate Philosophy Colloquium',
+        abstract: 'Reading Moore\'s open-question argument alongside the later Wittgenstein\'s remarks on ethics, this essay argues that both thinkers are responding to the same philosophical anxiety: the fear that facts, however numerous and however carefully described, will always fall silent when we ask what we ought to do.',
+        body: `<p>G.E. Moore's "open question argument" is one of the most discussed — and least resolved — arguments in the history of ethics. Its conclusion, roughly stated, is that ethical properties cannot be identified with any natural property, because for any such identification, it will always remain an open question whether the natural property in question is genuinely good.</p>
+        <p>Wittgenstein, in his "Lecture on Ethics," approaches the same territory from a different direction. His concern is not with the logic of ethical concepts but with the grammar of ethical language — what it means to say that something has absolute, rather than merely relative, value.</p>
+        <p>I want to suggest that both thinkers are, at bottom, responding to the same anxiety: the anxiety that facts, however numerous, cannot settle the question of value.</p>`,
+        tag: null,
+        docUrl: ''
+      },
+      {
+        id: 'p3',
+        title: 'Narrative Identity and the Ethics of Self-Construction',
+        subtitle: 'Against the View that Character is Given',
+        date: 'April 2023',
+        location: 'The Ocelot',
+        abstract: 'Against determinist accounts of moral character, this essay defends a constructivist view of personal identity according to which the self is not found but made — assembled, revised, and narrated across time. The argument draws on MacIntyre, Ricoeur, and Velleman to articulate a conception of practical identity that is both phenomenologically adequate and ethically demanding.',
+        body: `<p>There is a view, widespread in certain psychological and philosophical circles, that character is essentially fixed. We are, on this view, the product of our nature and our early environment, and what we call "moral development" is really just the gradual revelation of what was always already there.</p>
+        <p>I want to argue that this view, while not entirely without merit, is ultimately inadequate as an account of moral agency. The self is not discovered but made. We do not find our characters; we construct them, through the choices we make, the stories we tell about ourselves, and the communities of interpretation to which we belong.</p>`,
+        tag: null,
+        docUrl: ''
+      },
+      {
+        id: 'p4',
+        title: 'Attention as a Moral Category',
+        subtitle: 'Iris Murdoch and the Ethics of Perception',
+        date: 'February 2024',
+        location: 'Undergraduate Philosophy Colloquium',
+        abstract: 'Following Iris Murdoch\'s insistence that the primary moral question is not what to do but how to see, this essay develops an account of moral attention — the capacity to perceive situations and persons with accuracy and love — as the foundational virtue from which all other moral capacities derive.',
+        body: `<p>Iris Murdoch begins "The Sovereignty of Good" with a provocation: the standard picture of moral philosophy, she says, has things exactly backwards. The primary moral achievement is not action but vision — not doing the right thing but seeing clearly.</p>
+        <p>This essay takes Murdoch's provocation seriously. I want to develop, extend, and in some places complicate her account of moral attention — the capacity to attend to the reality of others, to see them clearly rather than through the distorting lens of the ego.</p>`,
+        tag: null,
+        docUrl: ''
+      },
+      {
+        id: 'p5',
+        title: 'The Concept of a Promise',
+        subtitle: 'Speech Acts, Obligation, and the Social Fabric of Trust',
+        date: 'October 2023',
+        location: 'The Philosophical Review at UofT',
+        abstract: 'Taking Austin\'s speech-act theory as its starting point, this essay investigates the conditions under which promising generates genuine obligation. The argument resists both conventionalist accounts that ground promissory obligation in social practice alone and voluntarist accounts that ground it in the will of the promisor.',
+        body: `<p>When I make a promise, I do something with words. I do not merely describe a future action, nor do I simply predict that I will perform it. I commit myself to it — I place myself under an obligation that did not exist before I spoke.</p>
+        <p>This is, philosophically speaking, mysterious. How is it possible to acquire obligations simply by uttering certain words? What makes the promising relation distinct from mere prediction, declaration, or intention?</p>`,
+        tag: null,
+        docUrl: ''
+      }
+    ],
+
+    essays: [
+      {
+        id: 'e1',
+        title: 'Reading in the Age of Skimming',
+        subtitle: 'On Attention, Depth, and the Novel\'s Future',
+        date: 'January 2024',
+        location: 'The Trinity Review',
+        abstract: 'A meditation on what it means to read — really read — in an age that increasingly rewards speed and surface. The essay argues that the novel\'s survival depends not on competition with other media but on recovering its oldest gift: the invitation to slow down.',
+        body: `<p>I have been thinking about the difference between reading and skimming. Not as a moral judgment — I skim as much as anyone — but as a phenomenological distinction: what it feels like to be present in a text versus what it feels like to pass through it.</p>
+        <p>The novel, at its best, resists skimming. Not because it withholds information from the impatient reader — many novels surrender their plots readily enough — but because its meanings are inseparable from the pace at which they unfold. A sentence that is read quickly is, in some important sense, a different sentence from one that is read slowly.</p>`,
+        tag: null,
+        docUrl: ''
+      },
+      {
+        id: 'e2',
+        title: 'The Essay as Thinking',
+        subtitle: 'Montaigne, the Form, and the Permission to Not Know',
+        date: 'September 2023',
+        location: 'The Ocelot',
+        abstract: 'An examination of the essay as a literary form — its origins in Montaigne\'s radical self-exposure, its resistance to conclusion, its affinity for doubt. Against the polished argument, the essay is defended as a space of genuine intellectual inquiry: a form that thinks rather than merely demonstrates.',
+        body: `<p>Montaigne invented the essay, and with it, a new kind of intellectual permission: the permission to think in public without having finished thinking. The essay, as he understood and practiced it, is not a vehicle for the communication of conclusions but a record of the mind in motion.</p>
+        <p>"Essai" means attempt. The word carries within it an acknowledgment of failure — or rather, of incompleteness. To essay is to try without guarantee of success, to reach without certainty of arrival.</p>`,
+        tag: null,
+        docUrl: ''
+      },
+      {
+        id: 'e3',
+        title: 'Elegy for the Marginal Note',
+        subtitle: 'On Annotation, Intimacy, and the Lives Books Carry',
+        date: 'March 2023',
+        location: 'The Trinity Review',
+        abstract: 'A reflection on the practice of marginalia — the handwritten notes, underlinings, and questions readers leave in books — as a form of intimate intellectual autobiography. The essay explores what we lose when reading goes digital and the annotation migrates from page to screen.',
+        body: `<p>I found my copy of Middlemarch, recently, with notes in two different hands. One was mine — hasty, enthusiastic, the handwriting of someone in their first year of university who had just encountered the word "unhistoric." The other was someone else's, slower and more careful, in a blue ink that had faded to grey.</p>
+        <p>I do not know who they were. But I know something about how they read — what troubled them, what they doubted, what they wanted to remember. I know that they paused, as I had paused, at the moment when Dorothea chooses the second-best life.</p>`,
+        tag: null,
+        docUrl: ''
+      },
+      {
+        id: 'e4',
+        title: 'Against Sincerity',
+        subtitle: 'On the Virtues of Irony in an Age of Authenticity',
+        date: 'October 2023',
+        location: 'The Ocelot',
+        abstract: 'A polemical defence of irony against the contemporary demand for sincerity. The essay argues that irony — properly understood, as a mode of sustained double-vision rather than mere mockery — is not a retreat from commitment but a more honest form of it.',
+        body: `<p>There is a view, fashionable in certain circles, that irony is a disease. It is the refuge of the uncommitted, the weapon of the cynic, the intellectual equivalent of keeping your options open. Sincerity, on this view, is the virtue — to mean what you say, to say what you mean, to stand behind your words without qualification.</p>
+        <p>I want to argue the opposite. Irony, properly understood, is a virtue. Not the irony of mockery or detachment — but the irony of sustained double vision, the capacity to hold two incompatible things in mind at once and refuse to collapse the tension prematurely.</p>`,
+        tag: null,
+        docUrl: ''
+      },
+      {
+        id: 'e5',
+        title: 'The Sentence and the Thought',
+        subtitle: 'On Style as Epistemology in Woolf and James',
+        date: 'February 2024',
+        location: 'The Trinity Review',
+        abstract: 'Reading Virginia Woolf and Henry James together, this essay argues that their formal experiments with the sentence are not merely aesthetic choices but epistemological ones — attempts to capture the texture of consciousness more faithfully than conventional prose allows.',
+        body: `<p>Virginia Woolf and Henry James are often taught as stylists — writers whose difficulty, whose apparent excess, whose insistence on subordinate clauses and qualifications and returns, can be explained by reference to their personalities, their historical moment, their ambitions for the novel as a form.</p>
+        <p>This is true, but it is not the most important truth. Their styles are not decorative. They are epistemological. The long sentence, the recursive qualification, the sentence that seems to approach its subject from every angle before finally arriving — these are not mannerisms. They are methods.</p>`,
+        tag: null,
+        docUrl: ''
+      }
+    ],
+
+    creative: [
+      {
+        id: 'c1',
+        title: 'Inventory of a Drawer',
+        subtitle: null,
+        date: 'April 2024',
+        location: 'The Ocelot',
+        abstract: 'A brief inventory of a childhood bedroom drawer — elastic bands, a coin from somewhere, a note in a handwriting that is no longer yours — as an occasion for meditation on the archaeology of a self.',
+        body: `<p>One elastic band, old enough to break if stretched.</p>
+        <p>A Canadian dollar coin from 1987. You were not born yet.</p>
+        <p>A folded piece of paper that turns out to be a note you wrote to yourself at twelve. The handwriting is recognizably yours but the person who wrote it is not. You read it twice and fold it again.</p>
+        <p>A key to a lock you cannot remember. You kept it because you thought you might.</p>
+        <p>Two photographs, faces up, of people who were once important. One is your own face, younger, at a birthday party. You do not remember being happy, but you were.</p>
+        <p>A marble, blue and green, perfectly round, taken from somewhere you cannot recall and never returned. You hold it for a moment. It is exactly as cold as you expected.</p>
+        <p>You put everything back in the same order and close the drawer.</p>`,
+        tag: 'Flash Fiction',
+        docUrl: ''
+      },
+      {
+        id: 'c2',
+        title: 'Second Language',
+        subtitle: null,
+        date: 'October 2023',
+        location: 'The Trinity Review',
+        abstract: 'A poem about the strange doubleness of memory — the way a second language preserves versions of the self that the first language has allowed to dissolve.',
+        body: `<p><em>In my second language I am still young.</em><br>
+        <em>The words I learned there</em><br>
+        <em>have not grown old with me —</em><br>
+        <em>they stay where I left them,</em><br>
+        <em>in the mouths of people I no longer know,</em><br>
+        <em>in rooms that have been repainted.</em></p>
+        <p><em>When I try to say something difficult in that language</em><br>
+        <em>I become approximate.</em><br>
+        <em>I reach for the word and find</em><br>
+        <em>a related word, a near-enough word,</em><br>
+        <em>a word that gestures in the right direction.</em></p>
+        <p><em>In my first language I am precise.</em><br>
+        <em>In my second I am honest.</em></p>`,
+        tag: 'Poetry',
+        docUrl: ''
+      },
+      {
+        id: 'c3',
+        title: 'The Last House on the Street',
+        subtitle: 'A Story in Three Parts',
+        date: 'January 2024',
+        location: 'Undergraduate Fiction Workshop',
+        abstract: 'A short story about a woman returning to her childhood home to settle her mother\'s estate. Over three days, she discovers that the house has been keeping something she thought she had lost.',
+        body: `<p>On the first day she went through the rooms quickly, making lists. She had learned, from earlier bereavements, that it was better to work than to feel. Feeling could happen later, in the car, at night. For now there were drawers to inventory, boxes to label, a lawyer to call before Thursday.</p>
+        <p>On the second day she found the photographs, in a shoebox at the back of the wardrobe, in no particular order. Her mother as a young woman. Her mother pregnant. Her mother in the hospital, holding something that must have been her, though she could not make out the face.</p>
+        <p>On the third day she sat in the kitchen for a long time without doing anything. Outside, the street was quiet. A man she did not recognize walked past with a dog. She watched them until they disappeared around the corner.</p>
+        <p>Then she called the lawyer and told him she would need another week.</p>`,
+        tag: 'Short Story',
+        docUrl: ''
+      },
+      {
+        id: 'c4',
+        title: 'Cartography',
+        subtitle: null,
+        date: 'March 2023',
+        location: 'The Ocelot',
+        abstract: 'A poem about the maps we make of people we love — their inaccuracies, their necessary fictions, their failure to survive the territory.',
+        body: `<p><em>I have made a map of you</em><br>
+        <em>using the materials available:</em><br>
+        <em>the way you hold a cup,</em><br>
+        <em>the thing you say when you are tired,</em><br>
+        <em>the silence that means you are thinking</em><br>
+        <em>and the silence that means something else.</em></p>
+        <p><em>All maps are wrong.</em><br>
+        <em>This is not a failure of the cartographer</em><br>
+        <em>but a condition of the form.</em><br>
+        <em>To represent a territory</em><br>
+        <em>is to simplify it,</em><br>
+        <em>which is to say, to lie about it,</em><br>
+        <em>which is to say, to make it liveable.</em></p>`,
+        tag: 'Poetry',
+        docUrl: ''
+      },
+      {
+        id: 'c5',
+        title: 'Aperture',
+        subtitle: null,
+        date: 'November 2023',
+        location: 'Undergraduate Fiction Workshop',
+        abstract: 'A piece of flash fiction about a photographer who realizes, mid-shot, that the image she is about to take will be the last one that captures something that cannot be recovered.',
+        body: `<p>She had taken thousands of photographs and this was not different from the others, except that she knew, with a certainty she could not explain, that when she pressed the shutter she would be closing something permanently.</p>
+        <p>Her mother was sitting at the kitchen table, half turned toward the window, holding a coffee cup with both hands. The light was good. The expression was unguarded — the face people make when they think they are alone.</p>
+        <p>She pressed the shutter.</p>
+        <p>Later, looking at the photograph, she tried to identify what she had closed. It wasn't her mother's face, which was still there, in the kitchen, as ordinary and irreplaceable as always. It was something in the angle of the light, or the quality of the morning, or the particular arrangement of things that had never quite happened before and would not happen again.</p>
+        <p>She kept the photograph for a long time without showing it to anyone.</p>`,
+        tag: 'Flash Fiction',
+        docUrl: ''
+      }
+    ]
+  };
+
+
+  /* ═══════════════════════════════════════════════════════════════
+     CMS — Google Sheets CSV Loader
+  ═══════════════════════════════════════════════════════════════ */
+  function parseCSV(text) {
+    const rows = [];
+    const lines = text.trim().split('\n');
+    for (let i = 1; i < lines.length; i++) {
+      const cols = [];
+      let cur = '', inQ = false;
+      for (let j = 0; j < lines[i].length; j++) {
+        const c = lines[i][j];
+        if (c === '"') { inQ = !inQ; continue; }
+        if (c === ',' && !inQ) { cols.push(cur.trim()); cur = ''; continue; }
+        cur += c;
+      }
+      cols.push(cur.trim());
+      if (cols.length > 1) rows.push(cols);
+    }
+    return rows;
+  }
+
+  function rowToItem(cols) {
+    // CSV columns: Section, Title, Subtitle, Date, Location, Abstract, Tag, DocUrl, Body
+    return {
+      id: 'sheet-' + Math.random().toString(36).slice(2),
+      section:   (cols[0] || '').toLowerCase().trim(),
+      title:     cols[1] || '',
+      subtitle:  cols[2] || null,
+      date:      cols[3] || '',
+      location:  cols[4] || '',
+      abstract:  cols[5] || '',
+      tag:       cols[6] || null,
+      docUrl:    cols[7] || '',
+      body:      cols[8] ? `<p>${cols[8].replace(/\n\n/g, '</p><p>').replace(/\n/g, '<br>')}</p>` : ''
+    };
+  }
+
+  async function loadContent() {
+    if (!SHEET_CSV_URL) {
+      return SAMPLE_DATA;
+    }
+    try {
+      const res = await fetch(SHEET_CSV_URL);
+      const text = await res.text();
+      const rows = parseCSV(text);
+      const data = { philosophy: [], essays: [], creative: [] };
+      for (const row of rows) {
+        const item = rowToItem(row);
+        if (data[item.section]) data[item.section].push(item);
+      }
+      return data;
+    } catch (e) {
+      console.warn('Sheet load failed, using sample data.', e);
+      return SAMPLE_DATA;
+    }
+  }
+
+
+  /* ═══════════════════════════════════════════════════════════════
+     CAROUSELS
+  ═══════════════════════════════════════════════════════════════ */
+  function buildCard(item, showTag) {
+    const tag = showTag && item.tag
+      ? `<span class="card-tag">${item.tag}</span>` : '';
+
+    return `
+      <div class="card">
+        <div class="card-meta-top">
+          <span class="card-date">${item.date}</span>
+          ${tag}
+        </div>
+        <h3 class="card-title">${item.title}</h3>
+        ${item.subtitle ? `<p class="card-subtitle">${item.subtitle}</p>` : ''}
+        <p class="card-location">${item.location}</p>
+        <hr class="card-divider"/>
+        <p class="card-abstract">${item.abstract}</p>
+        <button class="card-btn" onclick="openWork('${item.id}')">View Full Piece</button>
+      </div>`;
+  }
+
+  function initCarousel(trackId, items, cols, showTag) {
+    const track = document.getElementById(trackId);
+    if (!track) return;
+    if (!items || items.length === 0) {
+      track.innerHTML = '<div class="cms-error">No pieces found.</div>';
+      return;
+    }
+
+    // Populate cards
+    track.innerHTML = items.map(i => buildCard(i, showTag)).join('');
+
+    const wrap  = track.closest('.carousel-wrap');
+    const outer = track.closest('.carousel-track-outer');
+    const dots  = wrap.querySelector('.carousel-dots');
+    const prevBtn = wrap.querySelector('.prev-btn');
+    const nextBtn = wrap.querySelector('.next-btn');
+
+    const visibleCols = () => {
+      if (window.innerWidth <= 900) return 1;
+      return cols;
+    };
+
+    let current = 0;
+    const total  = items.length;
+
+    function numPages() {
+      const vc = visibleCols();
+      return Math.ceil(total / vc);
+    }
+
+    function buildDots() {
+      const n = numPages();
+      dots.innerHTML = '';
+      for (let i = 0; i < n; i++) {
+        const d = document.createElement('button');
+        d.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+        d.setAttribute('aria-label', `Page ${i + 1}`);
+        d.addEventListener('click', () => goTo(i));
+        dots.appendChild(d);
+      }
+    }
+
+    function goTo(page) {
+      const vc     = visibleCols();
+      const pages  = numPages();
+      current      = Math.max(0, Math.min(page, pages - 1));
+      const cardW  = outer.offsetWidth / vc;
+      const gap    = 32; // 2rem
+      const offset = current * vc * (cardW + gap);
+      track.style.transform = `translateX(-${offset}px)`;
+
+      dots.querySelectorAll('.carousel-dot').forEach((d, i) => {
+        d.classList.toggle('active', i === current);
+      });
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current >= pages - 1;
+    }
+
+    prevBtn.addEventListener('click', () => goTo(current - 1));
+    nextBtn.addEventListener('click', () => goTo(current + 1));
+
+    buildDots();
+    goTo(0);
+    window.addEventListener('resize', () => { buildDots(); goTo(0); }, { passive: true });
+  }
+
+
+  /* ═══════════════════════════════════════════════════════════════
+     WORK OVERLAY
+  ═══════════════════════════════════════════════════════════════ */
+  let allItems = {};
+
+  function openWork(id) {
+    const item = allItems[id];
+    if (!item) return;
+
+    const overlay  = document.getElementById('work-overlay');
+    const content  = document.getElementById('work-content');
+
+    content.innerHTML = `
+      ${item.tag ? `<p class="work-tag">${item.tag}</p>` : ''}
+      <h1 class="work-title">${item.title}</h1>
+      ${item.subtitle ? `<p class="work-subtitle">${item.subtitle}</p>` : ''}
+      <p class="work-meta">${item.date} · ${item.location}</p>
+      <hr class="work-divider"/>
+      ${item.abstract ? `<blockquote class="work-abstract">${item.abstract}</blockquote>` : ''}
+      <div class="work-body">${item.body || '<p class="cms-error">Full text not yet available.</p>'}</div>
+    `;
+
+    overlay.classList.add('open');
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => { overlay.classList.add('visible'); });
+    });
+    document.body.style.overflow = 'hidden';
+    overlay.scrollTop = 0;
+  }
+
+  function closeWork() {
+    const overlay = document.getElementById('work-overlay');
+    overlay.classList.remove('visible');
+    document.body.style.overflow = '';
+    setTimeout(() => { overlay.classList.remove('open'); }, 400);
+  }
+
+  // Close on Escape
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeWork();
+  });
+
+
+  /* ═══════════════════════════════════════════════════════════════
+     INTERSECTION OBSERVER — section fade-in
+  ═══════════════════════════════════════════════════════════════ */
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.section-fade').forEach(el => observer.observe(el));
+
+
+  /* ═══════════════════════════════════════════════════════════════
+     INIT
+  ═══════════════════════════════════════════════════════════════ */
+  async function init() {
+    const data = await loadContent();
+
+    // Build item lookup map
+    [...(data.philosophy || []), ...(data.essays || []), ...(data.creative || [])].forEach(item => {
+      allItems[item.id] = item;
+    });
+
+    initCarousel('philosophy-carousel', data.philosophy, 2, false);
+    initCarousel('essays-carousel',     data.essays,     3, false);
+    initCarousel('creative-carousel',   data.creative,   3, true);
+  }
+
+  init();
+  </script>
+</body>
+</html>
