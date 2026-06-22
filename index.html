@@ -65,6 +65,15 @@
       gap: 0;
     }
 
+    .hero-box {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      border: 1px solid var(--text);
+      padding: clamp(2rem, 5vw, 3.5rem) clamp(2.5rem, 8vw, 5rem);
+      position: relative;
+    }
+
     .hero-name {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: clamp(3.5rem, 10vw, 8rem);
@@ -262,6 +271,8 @@
     .section-header {
       text-align: center;
       margin-bottom: 3.5rem;
+      position: relative;
+      z-index: 2;
     }
 
     .section-header h2 {
@@ -270,15 +281,7 @@
       font-weight: 300;
       letter-spacing: 0.03em;
       line-height: 1.1;
-      margin-bottom: 0.8rem;
-    }
-
-    .section-header p {
-      font-family: 'Spectral', Georgia, serif;
-      font-size: 0.88rem;
-      color: var(--text-soft);
-      letter-spacing: 0.08em;
-      font-style: italic;
+      margin-bottom: 0;
     }
 
     /* ─── Content Sections Shared ───────────────────────────────── */
@@ -493,36 +496,85 @@
     footer {
       position: relative;
       z-index: 1;
-      padding: 4rem 5vw;
-      transition: background-color 3s ease, color 3s ease;
-    }
-
-    footer.dark-footer {
-      /* JS-controlled via inline style matching plane color */
+      padding: 1.8rem 5vw;
+      transition: background-color 0.8s ease;
     }
 
     .footer-inner {
       max-width: 1100px;
       margin: 0 auto;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 1rem;
+      justify-content: center;
       text-align: center;
     }
 
-    .footer-name {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.3rem;
-      font-weight: 300;
-      letter-spacing: 0.08em;
+    .footer-line {
+      font-family: 'Spectral', Georgia, serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      color: var(--text-mid);
+      opacity: 0.8;
     }
 
-    .footer-copy {
-      font-family: 'Spectral', Georgia, serif;
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      opacity: 0.65;
+    .footer-line a {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s;
+    }
+    .footer-line a:hover { border-color: var(--text-mid); }
+
+    /* ─── Heading glow — bg-colored halo sits above canvas (z:2) ── */
+    .section-header h2,
+    .about-text h2 {
+      position: relative;
+      z-index: 2;
+      text-shadow:
+        0 0 28px var(--bg),
+        0 0 18px var(--bg),
+        0 0 10px var(--bg),
+        0 0 6px  var(--bg);
+    }
+
+    /* ─── Back to top button ────────────────────────────────────── */
+    #back-to-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 50;
+      width: 2.8rem;
+      height: 2.8rem;
+      border: 1px solid var(--border);
+      background: rgba(247,247,247,0.88);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease, border-color 0.2s;
+    }
+
+    #back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #back-to-top:hover {
+      border-color: var(--text-mid);
+    }
+
+    #back-to-top svg {
+      width: 1rem;
+      height: 1rem;
+      stroke: var(--text-mid);
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     /* ─── Section Transitions ───────────────────────────────────── */
@@ -736,9 +788,11 @@
 
   <!-- ─── Hero ─────────────────────────────────────────────────── -->
   <section id="hero" class="section">
-    <h1 class="hero-name">Daniel Brunt</h1>
-    <p class="hero-role">Undergraduate of Philosophy, Writing, and Rhetoric</p>
-    <p class="hero-inst">at the University of Toronto</p>
+    <div class="hero-box">
+      <h1 class="hero-name">Daniel Brunt</h1>
+      <p class="hero-role">Undergraduate of Philosophy, Writing, and Rhetoric</p>
+      <p class="hero-inst">at the University of Toronto</p>
+    </div>
     <span class="hero-scroll-hint">Scroll</span>
   </section>
 
@@ -796,9 +850,7 @@
   <section id="philosophy" class="content-section section-fade">
     <div class="content-section-inner">
       <div class="section-header">
-        <p class="section-eyebrow">Selected Work</p>
         <h2>Philosophy Essays</h2>
-        <p>Contributions to formal philosophical discourse</p>
       </div>
       <div class="carousel-wrap" data-carousel="philosophy-carousel">
         <div class="carousel-track-outer">
@@ -817,13 +869,11 @@
     </div>
   </section>
 
-  <!-- ─── Essays ───────────────────────────────────────────────── -->
+  <!-- ─── Other Essays ───────────────────────────────────────────────── -->
   <section id="essays" class="content-section section-fade">
     <div class="content-section-inner">
       <div class="section-header">
-        <p class="section-eyebrow">Selected Work</p>
-        <h2>Essays</h2>
-        <p>Critical writing across literature, culture, and ideas</p>
+        <h2>Other Essays</h2>
       </div>
       <div class="carousel-wrap" data-carousel="essays-carousel">
         <div class="carousel-track-outer">
@@ -846,9 +896,7 @@
   <section id="creative" class="content-section section-fade">
     <div class="content-section-inner">
       <div class="section-header">
-        <p class="section-eyebrow">Selected Work</p>
         <h2>Creative Works</h2>
-        <p>Fiction, poetry, and other imaginative forms</p>
       </div>
       <div class="carousel-wrap" data-carousel="creative-carousel">
         <div class="carousel-track-outer">
@@ -870,10 +918,14 @@
   <!-- ─── Footer ───────────────────────────────────────────────── -->
   <footer id="site-footer">
     <div class="footer-inner">
-      <p class="footer-name">Daniel Brunt</p>
-      <p class="footer-copy">Philosophy, Writing & Rhetoric · University of Toronto</p>
+      <p class="footer-line">Daniel Brunt &ensp;·&ensp; <a href="mailto:daniel.brunt@mail.utoronto.ca">daniel.brunt@mail.utoronto.ca</a> &ensp;·&ensp; © <span id="footer-year"></span></p>
     </div>
   </footer>
+
+  <!-- ─── Back to Top ─────────────────────────────────────────── -->
+  <button id="back-to-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
 
   <!-- ─── Work Overlay ─────────────────────────────────────────── -->
   <div id="work-overlay" role="dialog" aria-modal="true" aria-label="Full work">
@@ -889,21 +941,21 @@
   <!-- ─── Scripts ──────────────────────────────────────────────── -->
   <script>
   /* ═══════════════════════════════════════════════════════════════
-     PAPER PLANE BOIDS — Canvas, requestAnimationFrame
+     PAPER PLANE BOIDS — 3D perspective, Canvas, requestAnimationFrame
   ═══════════════════════════════════════════════════════════════ */
   (function() {
     const canvas = document.getElementById('plane-canvas');
     const ctx = canvas.getContext('2d');
 
     const COUNT     = 50;
-    const MAX_SPEED = 1.4;
-    const MIN_SPEED = 0.5;
+    const MAX_SPEED = 1.6;
+    const MIN_SPEED = 0.55;
 
-    // Pastel colour cycle: red → orange → yellow → green → blue → indigo → violet
+    // Pastel colour cycle ~5 s per color at 60fps: 1/(60*5) ≈ 0.00333
     const PASTEL_HUES = [0, 30, 55, 140, 205, 260, 290];
     let hueIndex      = 0;
-    let hueT          = 0;        // 0..1 progress between hue stops
-    const HUE_STEP    = 0.0006;   // extremely gradual
+    let hueT          = 0;
+    const HUE_STEP    = 0.0033; // ~5 s per color stop at 60 fps
 
     let mouse = { x: -9999, y: -9999 };
     let W, H;
@@ -916,14 +968,10 @@
     window.addEventListener('resize', resize, { passive: true });
 
     window.addEventListener('mousemove', e => {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
+      mouse.x = e.clientX; mouse.y = e.clientY;
     }, { passive: true });
     window.addEventListener('touchmove', e => {
-      if (e.touches[0]) {
-        mouse.x = e.touches[0].clientX;
-        mouse.y = e.touches[0].clientY;
-      }
+      if (e.touches[0]) { mouse.x = e.touches[0].clientX; mouse.y = e.touches[0].clientY; }
     }, { passive: true });
 
     function lerp(a, b, t) { return a + (b - a) * t; }
@@ -936,113 +984,186 @@
       return [Math.round(f(0)*255), Math.round(f(8)*255), Math.round(f(4)*255)];
     }
 
-    function getCurrentColor(alpha) {
+    // Returns [r,g,b] for current hue
+    function getCurrentRGB() {
       const h1 = PASTEL_HUES[hueIndex];
       const h2 = PASTEL_HUES[(hueIndex + 1) % PASTEL_HUES.length];
-      const h  = lerp(h1, h2, hueT);
-      const [r, g, b] = hslToRgb(h, 55, 75);
-      return `rgba(${r},${g},${b},${alpha})`;
+      // Wrap hue interpolation correctly (e.g. 290→0)
+      let dh = h2 - h1;
+      if (dh > 180) dh -= 360;
+      if (dh < -180) dh += 360;
+      const h = ((h1 + dh * hueT) + 360) % 360;
+      return hslToRgb(h, 58, 74);
     }
 
-    // Boid
-    class Plane {
-      constructor() { this.reset(true); }
-
-      reset(init) {
-        this.x  = Math.random() * W;
-        this.y  = Math.random() * H;
-        const a = Math.random() * Math.PI * 2;
-        const s = lerp(MIN_SPEED, MAX_SPEED, Math.random());
-        this.vx = Math.cos(a) * s;
-        this.vy = Math.sin(a) * s;
-        this.scale = lerp(0.7, 1.3, Math.random());
-        this.fleeVx = 0;
-        this.fleeVy = 0;
-        this.isFleeing = false;
-      }
+    function colorStr(rgb, alpha) {
+      return `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${alpha})`;
     }
 
-    const planes = Array.from({ length: COUNT }, () => new Plane());
-
-    // Plane silhouette path — paper plane top-down shape
-    function drawPlane(p, color) {
+    // ── 3-D paper plane drawing ──────────────────────────────────
+    // Each plane has a slow "bank" oscillation giving a 3-D tilt feel.
+    // We draw a main wing body + a folded top crease + a slight shadow
+    // to create depth without outlines.
+    function drawPlane3D(p, rgb) {
       ctx.save();
       ctx.translate(p.x, p.y);
-      const angle = Math.atan2(p.vy, p.vx);
-      ctx.rotate(angle);
-      const s = p.scale * 11;
-      ctx.fillStyle = color;
+      const heading = Math.atan2(p.vy, p.vx);
+      ctx.rotate(heading);
+
+      const s = p.scale;
+      const bank = Math.sin(p.bankPhase) * 0.45; // -0.45..0.45, perspective squish
+
+      // Perspective: top view tilted. Wing height squishes with bank angle.
+      const wingH = s * 18 * Math.cos(bank);   // apparent half-wingspan
+      const wingL = s * 28;                     // fuselage length
+      const midY  = wingH * 0.15;               // slight asymmetry per bank
+
+      // Shadow / depth layer (slightly darker, offset down-right)
+      ctx.save();
+      ctx.translate(3, 3);
+      ctx.fillStyle = colorStr(rgb, 0.18);
       ctx.beginPath();
-      // Streamlined paper-plane silhouette
-      ctx.moveTo( s * 1.0,  0);           // nose
-      ctx.lineTo(-s * 0.6,  s * 0.65);   // left wingtip
-      ctx.lineTo(-s * 0.2,  0);           // tail notch
-      ctx.lineTo(-s * 0.6, -s * 0.65);   // right wingtip
+      ctx.moveTo( wingL * 0.5,  0);
+      ctx.lineTo(-wingL * 0.35,  wingH + midY);
+      ctx.lineTo(-wingL * 0.08,  midY * 0.5);
+      ctx.lineTo(-wingL * 0.35, -wingH + midY);
       ctx.closePath();
       ctx.fill();
       ctx.restore();
+
+      // Main body — full solid
+      ctx.fillStyle = colorStr(rgb, 0.82);
+      ctx.beginPath();
+      ctx.moveTo( wingL * 0.5,  0);                   // nose
+      ctx.lineTo(-wingL * 0.35,  wingH + midY);        // left wingtip
+      ctx.lineTo(-wingL * 0.08,  midY * 0.5);          // tail-centre notch
+      ctx.lineTo(-wingL * 0.35, -wingH + midY);        // right wingtip
+      ctx.closePath();
+      ctx.fill();
+
+      // Top crease — the folded centre ridge visible from above
+      // Slightly lighter, only the forward half
+      ctx.fillStyle = colorStr([
+        Math.min(255, rgb[0] + 40),
+        Math.min(255, rgb[1] + 40),
+        Math.min(255, rgb[2] + 40)
+      ], 0.55);
+      ctx.beginPath();
+      ctx.moveTo( wingL * 0.5,  0);
+      ctx.lineTo( wingL * 0.0,  wingH * 0.22 + midY * 0.5);
+      ctx.lineTo(-wingL * 0.08, midY * 0.5);
+      ctx.lineTo( wingL * 0.0, -wingH * 0.22 + midY * 0.5);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.restore();
     }
 
-    const VISUAL_RANGE   = 100;
-    const AVOID_RANGE    = 28;
-    const MOUSE_RANGE    = 90;
-    const FLEE_STRENGTH  = 0.06;
-    const RETURN_RATE    = 0.012;
-    const COHESION_RATE  = 0.0008;
-    const ALIGN_RATE     = 0.04;
-    const SEPARATE_RATE  = 0.04;
-    const EDGE_MARGIN    = 80;
-    const EDGE_TURN      = 0.06;
-
-    function tick() {
-      hueT += HUE_STEP;
-      if (hueT >= 1) {
-        hueT -= 1;
-        hueIndex = (hueIndex + 1) % PASTEL_HUES.length;
+    // ── Boid ─────────────────────────────────────────────────────
+    class Plane {
+      constructor(i) {
+        this.id = i;
+        // Assign to one of 3 initial sub-flocks to seed separation
+        this.flockBias = Math.floor(i / (COUNT / 3));
+        this.reset();
       }
 
-      // Update footer colour
-      const fc = getCurrentColor(1);
+      reset() {
+        // Seed in flock-biased zones of screen
+        const zones = [
+          { cx: 0.25, cy: 0.35 },
+          { cx: 0.75, cy: 0.35 },
+          { cx: 0.50, cy: 0.72 }
+        ];
+        const z = zones[this.flockBias];
+        this.x  = (z.cx + (Math.random() - 0.5) * 0.35) * (W || 1200);
+        this.y  = (z.cy + (Math.random() - 0.5) * 0.35) * (H || 800);
+        const a = Math.random() * Math.PI * 2;
+        const sp = lerp(MIN_SPEED, MAX_SPEED, Math.random());
+        this.vx = Math.cos(a) * sp;
+        this.vy = Math.sin(a) * sp;
+        this.scale     = lerp(0.9, 1.7, Math.random()); // bigger range, overall larger
+        this.bankPhase = Math.random() * Math.PI * 2;
+        this.bankSpeed = lerp(0.006, 0.018, Math.random()); // oscillation speed
+        this.fleeVx = 0;
+        this.fleeVy = 0;
+      }
+    }
+
+    const planes = Array.from({ length: COUNT }, (_, i) => new Plane(i));
+
+    // Tuned for multi-flock tendency:
+    // Smaller visual range → planes don't all merge into one flock
+    const VISUAL_RANGE  = 85;   // was 100 — tighter neighbourhood
+    const AVOID_RANGE   = 26;
+    const MOUSE_RANGE   = 110;
+    const COHESION_RATE = 0.0006; // slightly weaker → flocks drift apart more
+    const ALIGN_RATE    = 0.032;
+    const SEPARATE_RATE = 0.045;
+    const FLEE_STRENGTH = 0.07;
+    const RETURN_RATE   = 0.014;
+    const EDGE_MARGIN   = 90;
+    const EDGE_TURN     = 0.055;
+
+    // Occasional wander nudge to break up mono-flock convergence
+    let wanderTimer = 0;
+    const WANDER_INTERVAL = 180; // frames (~3 s)
+
+    function tick() {
+      // Advance hue
+      hueT += HUE_STEP;
+      if (hueT >= 1) { hueT -= 1; hueIndex = (hueIndex + 1) % PASTEL_HUES.length; }
+
+      const rgb = getCurrentRGB();
+
+      // Update footer background tint
       const footer = document.getElementById('site-footer');
-      if (footer) footer.style.backgroundColor = getCurrentColor(0.18);
+      if (footer) footer.style.backgroundColor = colorStr(rgb, 0.22);
 
       ctx.clearRect(0, 0, W, H);
-      const planeColor = getCurrentColor(0.72);
+
+      // Periodic wander: give random planes a diverging impulse
+      wanderTimer++;
+      let wanderSet = null;
+      if (wanderTimer >= WANDER_INTERVAL) {
+        wanderTimer = 0;
+        // Pick ~8 random planes to nudge outward
+        wanderSet = new Set();
+        while (wanderSet.size < 8) wanderSet.add(Math.floor(Math.random() * COUNT));
+      }
 
       for (let i = 0; i < COUNT; i++) {
         const p = planes[i];
+
+        // Bank oscillation
+        p.bankPhase += p.bankSpeed;
+
         let avgX = 0, avgY = 0, avgVx = 0, avgVy = 0;
         let separateX = 0, separateY = 0;
         let neighbors = 0;
 
-        // Boid rules
         for (let j = 0; j < COUNT; j++) {
           if (i === j) continue;
-          const q   = planes[j];
-          const dx  = q.x - p.x;
-          const dy  = q.y - p.y;
-          const d2  = dx * dx + dy * dy;
+          const q  = planes[j];
+          const dx = q.x - p.x;
+          const dy = q.y - p.y;
+          const d2 = dx * dx + dy * dy;
 
           if (d2 < VISUAL_RANGE * VISUAL_RANGE) {
             avgX += q.x; avgY += q.y;
             avgVx += q.vx; avgVy += q.vy;
             neighbors++;
-
             if (d2 < AVOID_RANGE * AVOID_RANGE) {
-              separateX -= dx;
-              separateY -= dy;
+              separateX -= dx; separateY -= dy;
             }
           }
         }
 
         if (neighbors > 0) {
-          // Cohesion
           p.vx += ((avgX / neighbors) - p.x) * COHESION_RATE;
           p.vy += ((avgY / neighbors) - p.y) * COHESION_RATE;
-          // Alignment
           p.vx += ((avgVx / neighbors) - p.vx) * ALIGN_RATE;
           p.vy += ((avgVy / neighbors) - p.vy) * ALIGN_RATE;
-          // Separation
           p.vx += separateX * SEPARATE_RATE;
           p.vy += separateY * SEPARATE_RATE;
         }
@@ -1051,42 +1172,44 @@
         const mdx = p.x - mouse.x;
         const mdy = p.y - mouse.y;
         const md2 = mdx * mdx + mdy * mdy;
-
         if (md2 < MOUSE_RANGE * MOUSE_RANGE) {
           const md = Math.sqrt(md2) || 1;
           const strength = (1 - md / MOUSE_RANGE) * FLEE_STRENGTH;
-          p.fleeVx += (mdx / md) * strength * 8;
-          p.fleeVy += (mdy / md) * strength * 8;
-          p.isFleeing = true;
+          p.fleeVx += (mdx / md) * strength * 9;
+          p.fleeVy += (mdy / md) * strength * 9;
         }
-
-        // Flee velocity decays back to 0
         p.fleeVx *= (1 - RETURN_RATE);
         p.fleeVy *= (1 - RETURN_RATE);
-        p.vx += p.fleeVx * 0.4;
-        p.vy += p.fleeVy * 0.4;
+        p.vx += p.fleeVx * 0.38;
+        p.vy += p.fleeVy * 0.38;
+
+        // Wander divergence
+        if (wanderSet && wanderSet.has(i)) {
+          const wAngle = Math.random() * Math.PI * 2;
+          p.vx += Math.cos(wAngle) * 0.28;
+          p.vy += Math.sin(wAngle) * 0.28;
+        }
 
         // Edge turning
-        if (p.x < EDGE_MARGIN)   p.vx += EDGE_TURN;
-        if (p.x > W - EDGE_MARGIN) p.vx -= EDGE_TURN;
-        if (p.y < EDGE_MARGIN)   p.vy += EDGE_TURN;
-        if (p.y > H - EDGE_MARGIN) p.vy -= EDGE_TURN;
+        if (p.x < EDGE_MARGIN)      p.vx += EDGE_TURN;
+        if (p.x > W - EDGE_MARGIN)  p.vx -= EDGE_TURN;
+        if (p.y < EDGE_MARGIN)      p.vy += EDGE_TURN;
+        if (p.y > H - EDGE_MARGIN)  p.vy -= EDGE_TURN;
 
         // Speed clamp
-        const speed = Math.sqrt(p.vx * p.vx + p.vy * p.vy) || 1;
-        if (speed > MAX_SPEED) { p.vx = p.vx / speed * MAX_SPEED; p.vy = p.vy / speed * MAX_SPEED; }
-        if (speed < MIN_SPEED) { p.vx = p.vx / speed * MIN_SPEED; p.vy = p.vy / speed * MIN_SPEED; }
+        const spd = Math.sqrt(p.vx * p.vx + p.vy * p.vy) || 1;
+        if (spd > MAX_SPEED) { p.vx = p.vx / spd * MAX_SPEED; p.vy = p.vy / spd * MAX_SPEED; }
+        if (spd < MIN_SPEED) { p.vx = p.vx / spd * MIN_SPEED; p.vy = p.vy / spd * MIN_SPEED; }
 
         p.x += p.vx;
         p.y += p.vy;
 
-        drawPlane(p, planeColor);
+        drawPlane3D(p, rgb);
       }
 
       requestAnimationFrame(tick);
     }
 
-    // Respect reduced motion
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       requestAnimationFrame(tick);
     }
@@ -1456,8 +1579,11 @@
       const vc     = visibleCols();
       const pages  = numPages();
       current      = Math.max(0, Math.min(page, pages - 1));
-      const cardW  = outer.offsetWidth / vc;
-      const gap    = 32; // 2rem
+
+      // Measure the actual rendered card width (avoids rounding errors)
+      const firstCard = track.querySelector('.card');
+      const gap = 32; // 2rem in px
+      const cardW = firstCard ? firstCard.offsetWidth : (outer.offsetWidth - gap * (vc - 1)) / vc;
       const offset = current * vc * (cardW + gap);
       track.style.transform = `translateX(-${offset}px)`;
 
@@ -1519,6 +1645,26 @@
     if (e.key === 'Escape') closeWork();
   });
 
+
+  /* ═══════════════════════════════════════════════════════════════
+     BACK TO TOP — appears after hero
+  ═══════════════════════════════════════════════════════════════ */
+  (function() {
+    const btn  = document.getElementById('back-to-top');
+    const hero = document.getElementById('hero');
+    const io   = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        btn.classList.toggle('visible', !e.isIntersecting);
+      });
+    }, { threshold: 0.1 });
+    io.observe(hero);
+  })();
+
+  /* ─── Footer year ───────────────────────────────────────────── */
+  (function() {
+    const el = document.getElementById('footer-year');
+    if (el) el.textContent = new Date().getFullYear();
+  })();
 
   /* ═══════════════════════════════════════════════════════════════
      INTERSECTION OBSERVER — section fade-in
