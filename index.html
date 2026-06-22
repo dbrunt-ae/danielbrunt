@@ -16,12 +16,11 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg:        #F7F7F7;
-      --text:      #2D2D2D;
-      --text-mid:  #5A5A5A;
-      --text-soft: #8E8E8E;
-      --border:    #D8D8D8;
-      --plane-hue: 0; /* driven by JS */
+      --bg:        #F4F4F2;
+      --text:      #1A1A1A;
+      --text-mid:  #3D3D3D;
+      --text-soft: #6B6B6B;
+      --border:    #B8B8B8;
     }
 
     html {
@@ -85,10 +84,6 @@
       user-select: none;
       position: relative;
       z-index: 2;
-      text-shadow:
-        0 0 32px var(--bg),
-        0 0 20px var(--bg),
-        0 0 10px var(--bg);
     }
 
     .hero-role {
@@ -96,31 +91,22 @@
       font-size: clamp(1rem, 2.2vw, 1.35rem);
       font-weight: 400;
       font-style: italic;
-      color: var(--text);
+      color: var(--text-mid);
       letter-spacing: 0.02em;
       line-height: 1.6;
       position: relative;
       z-index: 2;
-      text-shadow:
-        0 0 28px var(--bg),
-        0 0 18px var(--bg),
-        0 0 10px var(--bg),
-        0 0 6px  var(--bg);
     }
 
     .hero-inst {
       font-family: 'Spectral', Georgia, serif;
       font-size: clamp(0.9rem, 2vw, 1.1rem);
       font-weight: 300;
-      color: var(--text-mid);
+      color: var(--text-soft);
       letter-spacing: 0.03em;
       margin-top: 0.4rem;
       position: relative;
       z-index: 2;
-      text-shadow:
-        0 0 22px var(--bg),
-        0 0 14px var(--bg),
-        0 0 8px  var(--bg);
     }
 
     .hero-scroll-hint {
@@ -195,9 +181,7 @@
 
     .about-text {
       padding: 1.6rem 2rem 1.6rem;
-      background: rgba(255,255,255,0.72);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: #FFFFFF;
       border: 1px solid var(--text);
     }
 
@@ -259,7 +243,7 @@
     .section-header h2 {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: clamp(2.2rem, 5vw, 3.8rem);
-      font-weight: 300;
+      font-weight: 400;
       letter-spacing: 0.03em;
       line-height: 1.1;
       margin-bottom: 0;
@@ -300,20 +284,18 @@
 
     /* ─── Card ───────────────────────────────────────────────────── */
     .card {
-      background: rgba(255,255,255,0.72);
+      background: #FFFFFF;
       border: 1px solid var(--border);
       padding: 2.4rem 2.2rem 2rem;
       display: flex;
       flex-direction: column;
       gap: 0;
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      transition: border-color 0.25s, background-color 0.6s ease;
+      transition: border-color 0.25s, background-color 0.5s ease;
     }
 
     .card:hover {
-      border-color: #b0b0b0;
-      background-color: var(--card-hover-tint, rgba(255,255,255,0.72));
+      border-color: var(--text-mid);
+      background-color: var(--card-hover-tint, #FFFFFF);
     }
 
     .card-meta-top {
@@ -479,7 +461,7 @@
       position: relative;
       z-index: 1;
       padding: 1.8rem 5vw;
-      transition: background-color 0.8s ease;
+      border-top: 1px solid var(--border);
     }
 
     .footer-inner {
@@ -507,16 +489,11 @@
     }
     .footer-line a:hover { border-color: var(--text-mid); }
 
-    /* ─── Heading glow — bg-colored halo sits above canvas (z:2) ── */
+    /* ─── Heading contrast ──────────────────────────────────────── */
     .section-header h2,
     .about-text h2 {
       position: relative;
       z-index: 2;
-      text-shadow:
-        0 0 28px var(--bg),
-        0 0 18px var(--bg),
-        0 0 10px var(--bg),
-        0 0 6px  var(--bg);
     }
 
     /* ─── Back to top button ────────────────────────────────────── */
@@ -528,9 +505,7 @@
       width: 2.8rem;
       height: 2.8rem;
       border: 1px solid var(--border);
-      background: rgba(247,247,247,0.88);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: var(--bg);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -897,22 +872,12 @@
   <!-- ─── Scripts ──────────────────────────────────────────────── -->
   <script>
   /* ═══════════════════════════════════════════════════════════════
-     PAPER PLANE BOIDS — Canvas, requestAnimationFrame
+     RIPPLE EFFECT + HERO NAME INTERACTION
+     Canvas is used only for ripples. No boids.
   ═══════════════════════════════════════════════════════════════ */
   (function() {
     const canvas = document.getElementById('plane-canvas');
-    const ctx = canvas.getContext('2d');
-
-    const isMobile = window.innerWidth <= 768;
-    const COUNT     = isMobile ? 38 : 75;
-    const MAX_SPEED = 1.1;    // 30% faster than 0.85
-    const MIN_SPEED = 0.36;   // 30% faster than 0.28
-
-    const PASTEL_HUES = [0, 30, 55, 140, 205, 260, 290];
-    let hueIndex = 0, hueT = 0;
-    const HUE_STEP = 0.00165;
-
-    let mouse = { x: -9999, y: -9999 };
+    const ctx    = canvas.getContext('2d');
     let W, H;
 
     function resize() {
@@ -921,12 +886,11 @@
     }
     resize();
     window.addEventListener('resize', resize, { passive: true });
-    window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
-    window.addEventListener('touchmove', e => {
-      if (e.touches[0]) { mouse.x = e.touches[0].clientX; mouse.y = e.touches[0].clientY; }
-    }, { passive: true });
 
-    function lerp(a, b, t) { return a + (b - a) * t; }
+    // ── Pastel colour cycle (same as before) ─────────────────────
+    const PASTEL_HUES = [0, 30, 55, 140, 205, 260, 290];
+    let hueIndex = 0, hueT = 0;
+    const HUE_STEP = 0.00165; // ~10 s per stop
 
     function hslToRgb(h, s, l) {
       s /= 100; l /= 100;
@@ -943,128 +907,32 @@
       if (dh > 180) dh -= 360;
       if (dh < -180) dh += 360;
       const h = ((h1 + dh * hueT) + 360) % 360;
-      return hslToRgb(h, 58, 74);
+      return hslToRgb(h, 55, 72);
     }
 
-    function colorStr(rgb, alpha) { return `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${alpha})`; }
+    // ── Ripple pool ───────────────────────────────────────────────
+    // Each ripple: expanding ring that fades out as it grows.
+    const ripples = [];
+    const MAX_RADIUS  = Math.max(window.innerWidth, window.innerHeight) * 0.55;
+    const EXPAND_RATE = 3.2;   // px per frame
+    const FADE_START  = 0.25;  // alpha at creation
 
-    // ── Draw 2D plane silhouette ─────────────────────────────────
-    function drawPlane(p, fillStyle) {
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate(Math.atan2(p.vy, p.vx));
-      ctx.globalAlpha = p.alpha;
-      ctx.fillStyle   = fillStyle;
-      const s = p.radius;
-      ctx.beginPath();
-      ctx.moveTo( s * 1.0,  0);
-      ctx.lineTo(-s * 0.6,  s * 0.65);
-      ctx.lineTo(-s * 0.2,  0);
-      ctx.lineTo(-s * 0.6, -s * 0.65);
-      ctx.closePath();
-      ctx.fill();
-      ctx.restore();
+    function spawnRipple(x, y, rgb) {
+      ripples.push({ x, y, r: 0, maxR: MAX_RADIUS, rgb: [...rgb] });
     }
-
-    function sampleRadius() {
-      const t = Math.pow(Math.random(), 2.5);
-      return 8 + t * (45 - 8);
-    }
-
-    // ── Regular boid ─────────────────────────────────────────────
-    class Plane {
-      constructor(i) {
-        this.id = i;
-        this.flockBias = Math.floor(i / (COUNT / 3));
-        this.reset();
-      }
-      reset() {
-        const zones = [{ cx: 0.25, cy: 0.35 }, { cx: 0.75, cy: 0.35 }, { cx: 0.50, cy: 0.72 }];
-        const z = zones[this.flockBias];
-        this.x  = (z.cx + (Math.random() - 0.5) * 0.35) * (W || 1200);
-        this.y  = (z.cy + (Math.random() - 0.5) * 0.35) * (H || 800);
-        const a  = Math.random() * Math.PI * 2;
-        const sp = lerp(MIN_SPEED, MAX_SPEED, Math.random());
-        this.vx = Math.cos(a) * sp;
-        this.vy = Math.sin(a) * sp;
-        this._initProps();
-      }
-      // Respawn on a random screen edge, flying inward
-      respawn() {
-        const edge = Math.floor(Math.random() * 4); // 0=top 1=right 2=bottom 3=left
-        switch (edge) {
-          case 0: this.x = Math.random() * W;  this.y = -20; break; // top
-          case 1: this.x = W + 20;              this.y = Math.random() * H; break; // right
-          case 2: this.x = Math.random() * W;  this.y = H + 20; break; // bottom
-          case 3: this.x = -20;                 this.y = Math.random() * H; break; // left
-        }
-        // Angle pointing inward: toward a random point in the middle 60% of screen
-        const tx = W * (0.2 + Math.random() * 0.6);
-        const ty = H * (0.2 + Math.random() * 0.6);
-        const a  = Math.atan2(ty - this.y, tx - this.x) + (Math.random() - 0.5) * 0.6;
-        const sp = lerp(MIN_SPEED, MAX_SPEED, Math.random());
-        this.vx = Math.cos(a) * sp;
-        this.vy = Math.sin(a) * sp;
-        this._initProps();
-      }
-      _initProps() {
-        this.radius      = sampleRadius();
-        this.alpha       = lerp(0.88, 0.52, (this.radius - 8) / 37);
-        this.speedBoost  = 1.0;  // multiplier decays exponentially back to 1.0
-        // pvx/pvy: previous base velocity for EMA smoothing
-        this.pvx         = this.vx;
-        this.pvy         = this.vy;
-        this.wanderAngle = Math.random() * Math.PI * 2;
-      }
-    }
-
-    const planes = Array.from({ length: COUNT }, (_, i) => new Plane(i));
-
-    // ── Burst planes — fly straight off screen ───────────────────
-    const MAX_BURST = 150;
-    const burstPlanes = [];
-
-    function spawnBurstPlane(cx, cy, rgb) {
-      if (burstPlanes.length >= MAX_BURST) return;
-      const angle = Math.random() * Math.PI * 2;
-      const speed = lerp(3.5, 7.0, Math.random());
-      burstPlanes.push({
-        x: cx + (Math.random() - 0.5) * 40,
-        y: cy + (Math.random() - 0.5) * 20,
-        vx: Math.cos(angle) * speed,
-        vy: Math.sin(angle) * speed,
-        radius: lerp(6, 28, Math.random()),
-        alpha:  lerp(0.85, 0.55, Math.random()),
-        rgb:    [...rgb],
-      });
-    }
-
-    // ── Physics ──────────────────────────────────────────────────
-    const VISUAL_RANGE  = 95;
-    const AVOID_RANGE   = 32;
-    const MOUSE_RANGE   = 130;   // radius within which cursor triggers boost
-    const COHESION_RATE = 0.0004;
-    const ALIGN_RATE    = 0.022;
-    const SEPARATE_RATE = 0.032;
-    const BOOST_MAX     = 3.2;   // peak speed multiplier at cursor centre
-    const BOOST_DECAY   = 0.94;  // exponential decay per frame (~1.5 s to settle)
-    const SMOOTH        = 0.88;
-    const OFF_SCREEN    = 80;
-
-    function applyWander(p) {
-      p.wanderAngle += (Math.random() - 0.5) * 0.04;
-      p.vx += Math.cos(p.wanderAngle) * 0.008;
-      p.vy += Math.sin(p.wanderAngle) * 0.008;
-    }
-
-    let wanderTimer = 0;
-    const WANDER_INTERVAL = 480;
 
     // ── Hero name letter-color effect ────────────────────────────
-    let letterSpans = [];
+    let letterSpans  = [];
+    let mouse        = { x: -9999, y: -9999 };
     let burstCooldown = 0;
-    const BURST_COOLDOWN    = 60;
-    const LETTERS_PER_BURST = 20;
+    const BURST_COOLDOWN    = 45;  // frames
+    const RIPPLES_PER_BURST = 3;   // rings per hover
+
+    window.addEventListener('mousemove', e => {
+      mouse.x = e.clientX; mouse.y = e.clientY;
+    }, { passive: true });
+
+    function lerp(a, b, t) { return a + (b - a) * t; }
 
     function setupHeroName() {
       const el = document.querySelector('.hero-name');
@@ -1080,7 +948,6 @@
         el.appendChild(sp);
         if (ch.trim()) {
           letterSpans.push(sp);
-          // Burst from THIS letter when moused over
           sp.addEventListener('mouseenter', () => {
             if (burstCooldown > 0) return;
             burstCooldown = BURST_COOLDOWN;
@@ -1088,7 +955,16 @@
             const cx   = rect.left + rect.width  / 2;
             const cy   = rect.top  + rect.height / 2;
             const rgb  = getCurrentRGB();
-            for (let i = 0; i < LETTERS_PER_BURST; i++) spawnBurstPlane(cx, cy, rgb);
+            // Spawn a staggered series of rings from this letter
+            for (let i = 0; i < RIPPLES_PER_BURST; i++) {
+              const delay = i * 8; // stagger by frames
+              if (delay === 0) {
+                spawnRipple(cx, cy, rgb);
+              } else {
+                // Use a tiny timeout so rings start at slightly different radii
+                setTimeout(() => spawnRipple(cx, cy, getCurrentRGB()), delay * (1000/60));
+              }
+            }
           });
         }
       });
@@ -1104,148 +980,58 @@
         const R    = 160;
         if (dist < R) {
           const t = Math.pow(1 - dist / R, 1.6);
-          const r = Math.round(lerp(45, rgb[0], t));
-          const g = Math.round(lerp(45, rgb[1], t));
-          const b = Math.round(lerp(45, rgb[2], t));
+          const r = Math.round(lerp(26, rgb[0], t));
+          const g = Math.round(lerp(26, rgb[1], t));
+          const b = Math.round(lerp(26, rgb[2], t));
           sp.style.color = `rgb(${r},${g},${b})`;
-          const glow = Math.round(t * 26);
-          sp.style.textShadow = `0 0 ${glow}px rgba(${rgb[0]},${rgb[1]},${rgb[2]},${(t * 0.7).toFixed(2)}), 0 0 32px #F7F7F7, 0 0 18px #F7F7F7`;
+          const glow = Math.round(t * 22);
+          sp.style.textShadow = `0 0 ${glow}px rgba(${rgb[0]},${rgb[1]},${rgb[2]},${(t * 0.65).toFixed(2)})`;
         } else {
-          sp.style.color = '#2D2D2D';
-          sp.style.textShadow = '0 0 32px #F7F7F7, 0 0 20px #F7F7F7, 0 0 10px #F7F7F7';
+          sp.style.color = '#1A1A1A';
+          sp.style.textShadow = 'none';
         }
       });
     }
 
     function updateCardTint(rgb) {
-      document.documentElement.style.setProperty('--card-hover-tint', `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0.18)`);
+      document.documentElement.style.setProperty(
+        '--card-hover-tint',
+        `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0.12)`
+      );
     }
 
-    // ── Main tick ────────────────────────────────────────────────
+    // ── Main loop ─────────────────────────────────────────────────
     function tick() {
       hueT += HUE_STEP;
       if (hueT >= 1) { hueT -= 1; hueIndex = (hueIndex + 1) % PASTEL_HUES.length; }
       if (burstCooldown > 0) burstCooldown--;
 
       const rgb = getCurrentRGB();
-      updateCardTint(rgb);
       updateLetterColors(rgb);
+      updateCardTint(rgb);
 
+      // Footer tint
       const footer = document.getElementById('site-footer');
-      if (footer) footer.style.backgroundColor = colorStr(rgb, 0.22);
+      if (footer) footer.style.backgroundColor = `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0.14)`;
 
       ctx.clearRect(0, 0, W, H);
 
-      // Update + draw burst planes (fly off screen then disappear)
-      for (let i = burstPlanes.length - 1; i >= 0; i--) {
-        const bp = burstPlanes[i];
-        bp.x += bp.vx;
-        bp.y += bp.vy;
-        if (bp.x < -120 || bp.x > W + 120 || bp.y < -120 || bp.y > H + 120) {
-          burstPlanes.splice(i, 1);
-          continue;
-        }
-        drawPlane(bp, `rgb(${bp.rgb[0]},${bp.rgb[1]},${bp.rgb[2]})`);
-      }
+      // Draw ripples
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const rp = ripples[i];
+        rp.r += EXPAND_RATE;
+        if (rp.r >= rp.maxR) { ripples.splice(i, 1); continue; }
 
-      wanderTimer++;
-      let splitSet = null;
-      if (wanderTimer >= WANDER_INTERVAL) {
-        wanderTimer = 0;
-        splitSet = new Set();
-        while (splitSet.size < 10) splitSet.add(Math.floor(Math.random() * COUNT));
-      }
+        const progress = rp.r / rp.maxR; // 0 → 1
+        // Alpha: peaks around r=15% then fades out (ease-out curve)
+        const alpha = FADE_START * Math.pow(1 - progress, 1.4) * Math.min(1, rp.r / 40);
+        const lw    = lerp(2.5, 0.5, progress); // line thins as it expands
 
-      const planeFill = `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`;
-
-      for (let i = 0; i < COUNT; i++) {
-        const p = planes[i];
-
-        let avgX = 0, avgY = 0, avgVx = 0, avgVy = 0;
-        let separateX = 0, separateY = 0, neighbors = 0;
-
-        for (let j = 0; j < COUNT; j++) {
-          if (i === j) continue;
-          const q  = planes[j];
-          const dx = q.x - p.x;
-          const dy = q.y - p.y;
-          const d2 = dx * dx + dy * dy;
-          if (d2 < VISUAL_RANGE * VISUAL_RANGE) {
-            avgX += q.x; avgY += q.y;
-            avgVx += q.vx; avgVy += q.vy;
-            neighbors++;
-            if (d2 < AVOID_RANGE * AVOID_RANGE) { separateX -= dx; separateY -= dy; }
-          }
-        }
-
-        let dvx = 0, dvy = 0;
-        if (neighbors > 0) {
-          dvx += ((avgX / neighbors) - p.x) * COHESION_RATE;
-          dvy += ((avgY / neighbors) - p.y) * COHESION_RATE;
-          dvx += ((avgVx / neighbors) - p.vx) * ALIGN_RATE;
-          dvy += ((avgVy / neighbors) - p.vy) * ALIGN_RATE;
-          dvx += separateX * SEPARATE_RATE;
-          dvy += separateY * SEPARATE_RATE;
-        }
-
-        // Cursor proximity → spike speedBoost, then let it decay exponentially
-        const mdx = p.x - mouse.x, mdy = p.y - mouse.y;
-        const md2 = mdx * mdx + mdy * mdy;
-        if (md2 < MOUSE_RANGE * MOUSE_RANGE) {
-          const t = 1 - Math.sqrt(md2) / MOUSE_RANGE; // 0 at edge, 1 at centre
-          const target = 1 + (BOOST_MAX - 1) * t;
-          if (target > p.speedBoost) p.speedBoost = target; // instant spike
-        }
-        // Exponential decay back to 1.0 every frame regardless of cursor
-        p.speedBoost = 1 + (p.speedBoost - 1) * BOOST_DECAY;
-        if (p.speedBoost < 1.001) p.speedBoost = 1.0; // clamp to exact 1 when settled
-
-        applyWander(p);
-
-        if (splitSet && splitSet.has(i)) {
-          const a = Math.random() * Math.PI * 2;
-          dvx += Math.cos(a) * 0.06;
-          dvy += Math.sin(a) * 0.06;
-        }
-
-        // Update base velocity with EMA
-        p.vx += dvx;
-        p.vy += dvy;
-        p.vx = p.vx * (1 - SMOOTH) + p.pvx * SMOOTH;
-        p.vy = p.vy * (1 - SMOOTH) + p.pvy * SMOOTH;
-        p.pvx = p.vx; p.pvy = p.vy;
-
-        // Speed clamp — boosted boids can exceed normal MAX_SPEED
-        const effectiveMax = MAX_SPEED * p.speedBoost;
-        const spd = Math.sqrt(p.vx * p.vx + p.vy * p.vy) || 1;
-        if (spd > effectiveMax) { p.vx = p.vx / spd * effectiveMax; p.vy = p.vy / spd * effectiveMax; }
-        if (spd < MIN_SPEED)    { p.vx = p.vx / spd * MIN_SPEED;    p.vy = p.vy / spd * MIN_SPEED; }
-
-        p.x += p.vx;
-        p.y += p.vy;
-
-        // Boid fully off-screen → vanish and respawn from a random edge
-        if (p.x < -OFF_SCREEN || p.x > W + OFF_SCREEN ||
-            p.y < -OFF_SCREEN || p.y > H + OFF_SCREEN) {
-          p.respawn();
-          continue;
-        }
-
-        // Draw — no displacement offset, just plain position and heading
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(Math.atan2(p.vy, p.vx));
-        ctx.globalAlpha = p.alpha;
-        ctx.fillStyle   = planeFill;
-        const s = p.radius;
         ctx.beginPath();
-        ctx.moveTo( s * 1.0,  0);
-        ctx.lineTo(-s * 0.6,  s * 0.65);
-        ctx.lineTo(-s * 0.2,  0);
-        ctx.lineTo(-s * 0.6, -s * 0.65);
-        ctx.closePath();
-        ctx.fill();
-        ctx.restore();
+        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(${rp.rgb[0]},${rp.rgb[1]},${rp.rgb[2]},${alpha.toFixed(3)})`;
+        ctx.lineWidth   = lw;
+        ctx.stroke();
       }
 
       requestAnimationFrame(tick);
